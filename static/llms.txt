@@ -19,6 +19,8 @@ To download the full Parquet dataset and keep it in sync, run this command. On l
 aws s3 sync s3://sourcify-production-parquet-export/v2/ ./sourcify-dataset --endpoint-url https://storage.googleapis.com --no-sign-request
 ```
 
+Older files change only when a contract is removed from Sourcify. Such a file is written again without the rows of the contract, and it then has fewer rows than the range in its name. The sync command downloads a changed file again.
+
 For current file counts and sizes, see https://export.sourcify.dev/v2/stats.json.
 
 ### Query the Parquet files without downloading
