@@ -99,6 +99,31 @@ The `swagger.json` file above is structured as follows:
 
 - paths["/v2/contract/{chainId}/{address}"].get
 
+### Storage layouts
+
+The fields `storageLayout` and `transientStorageLayout` of `/v2/contract/{chainId}/{address}` hold the layout that the compiler returns. The shape depends on the language. Docs: https://docs.sourcify.dev/docs/api/#storage-layouts
+
+- Solidity: `{"storage": [...], "types": {...}}`.
+- Vyper: an object that maps each variable name to `{"type", "slot", "n_slots"}`. The variables of an initialized module (`initializes: lib`) are in a nested object under the module name.
+- Do not assume a flat Vyper layout. An entry with a numeric `slot` is a variable. An entry without it is a module. Check the entries of a module in the same way.
+- A field is `null` if the compiler version does not return that layout (solc before 0.5.13 for `storageLayout`, Vyper before 0.4.1b4 for both).
+- The `transientStorageLayout` of a Vyper contract is also `null` if the contract was verified before Sourcify started to store this layout.
+
+Example of a Vyper contract that initializes the module `lib`:
+
+```json
+{
+  "storageLayout": {
+    "lib": { "counter": { "n_slots": 1, "slot": 0, "type": "uint256" } },
+    "owner": { "n_slots": 1, "slot": 1, "type": "address" }
+  },
+  "transientStorageLayout": {
+    "lib": { "lock": { "n_slots": 1, "slot": 1, "type": "bool" } },
+    "scratch": { "n_slots": 1, "slot": 2, "type": "uint256" }
+  }
+}
+```
+
 ## Repository UI
 
 Contract's data can be viewed in the web application at https://repo.sourcify.dev/{chainId}/{address}.
