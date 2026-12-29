@@ -55,6 +55,12 @@ You can import a verified contract from different sources:
     />
   </div>
 
+### Solidity compiler
+
+For Solidity contracts, choose the compiler that you used: **solc** or **[Solar](https://github.com/paradigmxyz/solar)**. Select Solar only if you compiled your contract with it. A Solar version contains the Solidity version that it is compatible with, the Solar commit, and the Solar version, e.g. `0.8.39+commit.a849fe3d.solar.0.3.1`.
+
+See [Verify via Foundry](/docs/verify-via-foundry#contracts-compiled-with-solar) for the supported Solar versions.
+
 ### Verification Methods
 
 For both Solidity and Vyper contracts you can choose between the following verification methods:
@@ -65,7 +71,7 @@ For both Solidity and Vyper contracts you can choose between the following verif
 
 Prefer using the standard JSON or framework commands directly (see below) to maintain the full compilation and avoid any changes. Different compiler settings can break the verification. Flattening the sources also breaks the metadata hashes and you won't be able to get an ["Exact Match"](/docs/exact-match-vs-match).
 
-Additionally the following option is available for Solidity contracts:
+Additionally the following option is available for Solidity contracts compiled with solc:
 
 - **Metadata.json**: Provide a [metadata.json file](/docs/metadata) to verify the contract in the first file input field. Provide all the source files in the second file input field. This option checks the source hashes in the metadata.json provided and compares them with the hashes of the source files provided before submitting the verification.
 
@@ -133,6 +139,8 @@ You can find the build-info files in:
 </div>
 
 Click on the toggle to "Upload build-info file" and select the build-info file.
+
+Foundry writes the complete build-info file only with the `--build-info` flag, e.g. `forge build --build-info`, or with `build_info = true` in `foundry.toml`. If you compiled with Solar, the UI selects Solar and its version from the file.
 
 ## Verification Job
 
